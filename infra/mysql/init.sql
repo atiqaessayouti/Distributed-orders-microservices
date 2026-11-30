@@ -1,0 +1,6 @@
+CREATE DATABASE IF NOT EXISTS customer_db CHARACTER SET utf8mb4;
+CREATE DATABASE IF NOT EXISTS inventory_db CHARACTER SET utf8mb4;
+CREATE DATABASE IF NOT EXISTS order_db CHARACTER SET utf8mb4;
+GRANT ALL PRIVILEGES ON customer_db.* TO 'orders'@'%';
+GRANT ALL PRIVILEGES ON inventory_db.* TO 'orders'@'%';
+GRANT ALL PRIVILEGES ON order_db.* TO 'orders'@'%';

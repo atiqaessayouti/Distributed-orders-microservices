@@ -1,0 +1,14 @@
+digraph classes {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.55,ranksep=.6];node [shape=record,style=filled,fillcolor="#E8F2FA",color="#32658A",fontname="Arial",fontsize=11];edge [fontname="Arial",fontsize=10,color="#526981"];
+ Customer [label="{Customer|id : String\lnom : String\ladresse : String\lemail : String\ltelephone : String\l}"];
+ Category [label="{Category|id : String\lnom : String\ldescription : String\l}"];
+ Product [label="{Product|id : String\lnom : String\lprix : BigDecimal\lquantiteStock : int\letat : EtatProduit\lcategoryId : String\l}"];
+ Order [label="{Order|id : String\lcustomerId : String\ldateCommande : LocalDate\ldateLivraison : LocalDate\ladresseLivraison : String\lstatut : StatutCommande\llignes : List\l|total() : BigDecimal}"];
+ OrderLine [label="{OrderLine|id : String\lproductId : String\lquantite : int\lprixUnitaire : BigDecimal\lremise : BigDecimal\l|total() : BigDecimal}"];
+ Etat [label="{EtatProduit|DISPONIBLE\lRUPTURE\lPRODUCTION\lABANDON\l}",fillcolor="#FDF1D7"];
+ Statut [label="{StatutCommande|CREE\lACTIVEE\lABANDONNEE\lEN_PREPARATION\lEXPEDIEE\lLIVREE\l}",fillcolor="#FDF1D7"];
+ Customer->Order [dir=none,taillabel="1",headlabel="0..*",label="concerne"];
+ Category->Product [dir=none,taillabel="1",headlabel="0..*",label="contient"];
+ Order->OrderLine [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1..*",label="composition"];
+ Product->OrderLine [dir=none,taillabel="1",headlabel="0..*"];
+ Product->Etat [style=dashed];Order->Statut [style=dashed];{rank=same;Customer;Category} {rank=same;Order;Product} }

@@ -1,0 +1,18 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-service:8761/eureka/
+  instance:
+    prefer-ip-address: true
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/orders
+          jwk-set-uri: http://keycloak:8080/realms/orders/protocol/openid-connect/certs
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

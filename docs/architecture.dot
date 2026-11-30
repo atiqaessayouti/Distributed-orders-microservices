@@ -1,0 +1,26 @@
+digraph architecture {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.32,ranksep=.45,fontname="Arial"];
+ node [shape=box,style="rounded,filled",fillcolor="#E8F2FA",color="#32658A",fontname="Arial",fontsize=12];edge [color="#526981",fontname="Arial",fontsize=10];
+ ui [label="React · :3000"];kc [label="Keycloak · OIDC/JWT
+:8180",fillcolor="#FDF1D7"];gw [label="Spring Cloud Gateway · :8080"];
+ cfg [label="Config Server · :8888"];eureka [label="Eureka · :8761"];
+ cc [label="Customer
+Command"];ic [label="Inventory
+Command"];oc [label="Order
+Command"];
+ cq [label="Customer
+Query"];iq [label="Inventory
+Query"];oq [label="Order
+Query"];
+ ax [label="Axon Server · Event Store
+:8024 / :8124",fillcolor="#E3F5E8"];
+ mysql [label="MySQL
+customer_db | inventory_db | order_db",fillcolor="#E3F5E8"];
+ kafka [label="Kafka Broker
+orders-created / order-stats",fillcolor="#E3F5E8"];analytics [label="Analytics · Kafka Streams
+fenêtres de 5 s"];
+ {rank=same;ui;kc} {rank=same;cfg;gw;eureka} {rank=same;cc;ic;oc} {rank=same;cq;iq;oq} {rank=same;mysql;kafka}
+ ui->kc [label="login PKCE",dir=both];ui->gw [label="JWT"];gw->cfg [style=dashed,dir=both];gw->eureka [style=dashed,dir=both];
+ gw->{cc ic oc} [label="écriture"];gw->{cq iq oq} [style=dashed,label="lecture",constraint=false];
+ cc->ax;ic->ax;oc->ax;ax->{cq iq oq} [label="events"];cq->mysql;iq->mysql;oq->mysql;oq->kafka [label="OrderCreated"];kafka->analytics;gw->analytics [style=dashed,constraint=false];
+ }

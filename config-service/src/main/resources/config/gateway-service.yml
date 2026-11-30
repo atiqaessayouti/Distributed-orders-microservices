@@ -1,0 +1,39 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+      - id: customer-command
+        uri: lb://customer-command
+        predicates:
+        - Path=/api/customers/**
+        - Method=POST,PUT,PATCH
+      - id: customer-query
+        uri: lb://customer-query
+        predicates:
+        - Path=/api/customers/**
+        - Method=GET
+      - id: inventory-command
+        uri: lb://inventory-command
+        predicates:
+        - Path=/api/categories/**,/api/products/**
+        - Method=POST,PUT,PATCH
+      - id: inventory-query
+        uri: lb://inventory-query
+        predicates:
+        - Path=/api/categories/**,/api/products/**
+        - Method=GET
+      - id: order-command
+        uri: lb://order-command
+        predicates:
+        - Path=/api/orders/**
+        - Method=POST,PUT,PATCH
+      - id: order-query
+        uri: lb://order-query
+        predicates:
+        - Path=/api/orders/**
+        - Method=GET
+      - id: analytics
+        uri: lb://analytics-service
+        predicates:
+        - Path=/api/analytics/**
+        - Method=GET
